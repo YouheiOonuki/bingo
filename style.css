@@ -426,6 +426,8 @@ body.is-max .stage.is-full { position: fixed; inset: 0; z-index: 100; }
   .sheets { margin: 0; overflow: visible; }
   .sheets .sheet { zoom: 1; margin: 0; border: 0; height: 296.6mm; break-after: page; page-break-after: always; }
   .sheets .sheet--letter { height: 279.1mm; }
+  /* 紙の幅に合わせる（レターの 215.9mm を A4 の紙に出すと右が 6mm 切れた。Q-343）。高さはレターの方が低いので A4 にも収まる */
+  .sheets .sheet { width: auto; }
   .sheets .sheet:last-child { break-after: auto; page-break-after: auto; }
 }
 
