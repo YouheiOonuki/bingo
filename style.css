@@ -125,30 +125,32 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 :where(html[data-skin="base"]) .field label { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 0.25rem; }
 :where(html[data-skin="base"]) .field .hint { font-size: var(--fs-s); color: var(--muted); margin-bottom: 0.4rem; }
 :where(html[data-skin="base"]) .field input[type="number"], :where(html[data-skin="base"]) .field input[type="text"], :where(html[data-skin="base"]) .field select {
-  width: 100%; max-width: 16rem; padding: 0.45rem 0.5rem; font-size: 1rem; border: 1px solid var(--input-border); border-radius: 6px; background: var(--card); color: var(--text);
+  width: 100%; max-width: 16rem; min-height: var(--tap); padding: 0.45rem 0.5rem; font-size: 1rem; border: 1px solid var(--input-border); border-radius: 6px; background: var(--card); color: var(--text);
 }
 :where(html[data-skin="base"]) .btn { display: inline-block; padding: 0.5rem 1.1rem; border: none; border-radius: 6px; background: var(--accent); color: var(--card); font-size: 0.95rem; font-weight: 600; cursor: pointer; }
 :where(html[data-skin="base"]) .small { font-size: var(--fs-s); color: var(--muted); margin-top: 0.4rem; }
+:where(html[data-skin="base"]) .app-main > p.small:not(.translation-note) > a:only-child, :where(html[data-skin="base"]) a.btn, :where(html[data-skin="base"]) .lang-switch a { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); min-width: var(--tap); }   /* 1 つだけで置くリンクも 44px（Q-419） */
+:where(html[data-skin="base"]) .app-main > p.small + p.translation-note { margin-top: 0.5rem; }   /* 上の 1 行のリンクとの間 8px（Q-419） */
 :where(html[data-skin="base"]) .app-footer { text-align: center; padding: 1rem; font-size: var(--fs-s); color: var(--muted); border-top: 1px solid var(--border); margin-top: 0.5rem; }
-:where(html[data-skin="base"]) .footer-nav ul { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin-bottom: 0.6rem; }
-:where(html[data-skin="base"]) .footer-nav a { color: var(--muted); text-decoration: none; }
+:where(html[data-skin="base"]) .footer-nav ul { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem 1.1rem; margin-bottom: 0.6rem; }
+:where(html[data-skin="base"]) .footer-nav a { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); min-width: var(--tap); color: var(--muted); text-decoration: none; }
 :where(html[data-skin="base"]) .footer-nav a:hover, :where(html[data-skin="base"]) .footer-nav a[aria-current="page"] { color: var(--accent); }
 @media (max-width: 480px) { :where(html[data-skin="base"]) .app-header h1 { font-size: 1.2rem; } }
 :where(html[data-skin="base"]) .hint { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.6rem; }
-:where(html[data-skin="base"]) .btn { margin: 0.15rem 0.2rem 0.15rem 0; text-decoration: none; }
+:where(html[data-skin="base"]) .btn { margin: 0.25rem 0.5rem 0.25rem 0; text-decoration: none; }   /* 並んだボタンの間 8px（Q-419） */
 :where(html[data-skin="base"]) .btn:disabled { opacity: 0.5; cursor: default; }
 :where(html[data-skin="base"]) .btn-ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
 :where(html[data-skin="base"]) .field textarea, :where(html[data-skin="base"]) .inline-form input[type="text"], :where(html[data-skin="base"]) .field input[type="text"] {
-  width: 100%; padding: 0.45rem 0.5rem; font-size: 1rem; border: 1px solid var(--input-border); border-radius: 6px;
+  width: 100%; min-height: var(--tap); padding: 0.45rem 0.5rem; font-size: 1rem; border: 1px solid var(--input-border); border-radius: 6px;
   background: var(--card); color: var(--text); font-family: inherit;
 }
-:where(html[data-skin="base"]) .inline-form { display: flex; gap: 0.4rem; align-items: center; margin: 0.4rem 0; }
-:where(html[data-skin="base"]) .check-label { font-weight: 400 !important; display: flex !important; gap: 0.4rem; align-items: center; }
+:where(html[data-skin="base"]) .inline-form { display: flex; gap: 0.5rem; align-items: center; margin: 0.5rem 0; }   /* 横と下の押す所との間 8px（Q-419） */
+:where(html[data-skin="base"]) .check-label { font-weight: 400 !important; display: flex !important; gap: 0.4rem; align-items: center; min-height: var(--tap); }
 :where(html[data-skin="base"]) .bulk { margin-top: 0.5rem; font-size: 0.9rem; }
 :where(html[data-skin="base"]) .bulk summary { cursor: pointer; color: var(--accent); }
-:where(html[data-skin="base"]) .bulk textarea { width: 100%; margin: 0.4rem 0; padding: 0.4rem; font-size: 0.95rem; border: 1px solid var(--input-border); border-radius: 6px; background: var(--card); color: var(--text); font-family: inherit; }
+:where(html[data-skin="base"]) .bulk textarea { width: 100%; margin: 0.5rem 0; padding: 0.4rem; font-size: 0.95rem; border: 1px solid var(--input-border); border-radius: 6px; background: var(--card); color: var(--text); font-family: inherit; }
 :where(html[data-skin="base"]) .mode-switch { display: flex; max-width: 30rem; margin: 0 auto 1rem; border: 1px solid var(--accent); border-radius: 999px; overflow: hidden; background: var(--card); }
-:where(html[data-skin="base"]) .mode-switch a { flex: 1 1 auto; text-align: center; white-space: nowrap; padding: 0.5rem 0.7rem; font-size: 0.9rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+:where(html[data-skin="base"]) .mode-switch a { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; min-height: var(--tap); text-align: center; white-space: nowrap; padding: 0.5rem 0.7rem; font-size: 0.9rem; font-weight: 600; color: var(--accent); text-decoration: none; }
 :where(html[data-skin="base"]) .mode-switch a + a { border-left: 1px solid var(--accent); }
 :where(html[data-skin="base"]) .mode-switch a[aria-current="page"] { background: var(--accent); color: var(--card); }
 :where(html[data-skin="base"]) .mode-switch a:not([aria-current]):hover { background: var(--accent-soft); }
@@ -183,7 +185,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .app-header > p { max-width: 40em; margin-left: auto; margin-right: auto; }
 :where(html:not([data-skin="base"])) .app-header .subtitle { font-size: var(--fs-s); color: var(--muted); margin-top: var(--sp-1); }
 :where(html:not([data-skin="base"])) .lang-switch { font-size: var(--fs-s); margin-top: var(--sp-1); }   /* 日本語 ⇄ English（hreflang の対のページへ） */
-:where(html:not([data-skin="base"])) .lang-switch a { display: inline-flex; align-items: center; min-height: var(--tap); }
+:where(html:not([data-skin="base"])) .lang-switch a { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); min-width: var(--tap); }
 
 /* レイアウト */
 :where(html:not([data-skin="base"])) .app-main { max-width: 680px; margin: 0 auto; padding: var(--sp-4); }
@@ -209,8 +211,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 /* フッター */
 :where(html:not([data-skin="base"])) .app-footer { text-align: center; padding: var(--sp-4); font-size: var(--fs-s); color: var(--muted); border-top: 1px solid var(--border); margin-top: var(--sp-2); }
-:where(html:not([data-skin="base"])) .footer-nav ul { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 0 1.1rem; margin-bottom: var(--sp-2); }
-:where(html:not([data-skin="base"])) .footer-nav a { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--muted); text-decoration: none; }
+:where(html:not([data-skin="base"])) .footer-nav ul { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: var(--sp-2) 1.1rem; margin-bottom: var(--sp-2); }
+:where(html:not([data-skin="base"])) .footer-nav a { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); min-width: var(--tap); color: var(--muted); text-decoration: none; }
 :where(html:not([data-skin="base"])) .footer-nav a:hover, :where(html:not([data-skin="base"])) .footer-nav a[aria-current="page"] { color: var(--accent); }
 
 /* 抽選とカード印刷の切り替え（印刷では出さない） */
@@ -261,7 +263,7 @@ body.is-max .mode-switch { display: none; }
 .stage-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.8rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; margin-bottom: 0.6rem; }
 .stage .stage-title { border: 0; margin: 0; padding: 0; font-size: 1.02rem; }
 .stage-count { font-weight: 600; font-variant-numeric: tabular-nums; }
-.stage-tools { margin-left: auto; display: flex; gap: 0.3rem; flex-wrap: wrap; }
+.stage-tools { margin-left: auto; display: flex; gap: 0.5rem; flex-wrap: wrap; }   /* 押す所の間 8px（Q-419） */
 .icon-btn { font: inherit; font-size: 0.82rem; padding: 0.3rem 0.6rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--muted); cursor: pointer; }
 .icon-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--card); }
 .icon-btn[aria-pressed="false"]#btn-sound, .icon-btn[aria-pressed="false"]#btn-voice { text-decoration: line-through; }
@@ -463,6 +465,7 @@ fieldset.plain { border: 0; padding: 0; margin: 0; min-width: 0; }
 .room-badge { margin-top: 0.4rem; font-weight: 600; color: var(--accent); word-break: break-all; }
 .stage.is-full .room-badge { font-size: clamp(1rem, 2.6vh, 2rem); }
 .join-main { max-width: 32rem; }
+.join-main .small a { margin-block: var(--sp-1); }   /* 折れたとき、上下の行のリンクの間 8px（Q-419） */
 .join-last-line { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
 .join-last { font-size: 2.6rem; color: var(--accent); font-variant-numeric: tabular-nums; }
 .join-status { font-weight: 700; min-height: 1.5em; margin: 0.3rem 0 0.6rem; }
