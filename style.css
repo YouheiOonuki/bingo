@@ -429,6 +429,8 @@ body.is-max .stage.is-full { position: fixed; inset: 0; z-index: 100; }
   /* 紙の幅に合わせる（レターの 215.9mm を A4 の紙に出すと右が 6mm 切れた。Q-343）。高さはレターの方が低いので A4 にも収まる */
   .sheets .sheet { width: auto; }
   .sheets .sheet:last-child { break-after: auto; page-break-after: auto; }
+  /* 見出しは地なしの濃い字と太い下線（「背景も印刷」が切れていると、#222 の地が落ちて白い字が薄い灰色になった） */
+  .bcard-grid th { background: none; color: #111; border-bottom-width: 1.2mm; }
 }
 
 /* 画面の部品（yorozu-template の style.css と同じ。SCREEN.md） */
