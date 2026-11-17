@@ -288,3 +288,12 @@ test('共有リンク: 壊れたもの・形のちがうものは null', () => {
   const weird = '#s=' + Buffer.from(JSON.stringify({ v: 1, seed: 'KR7M2X', max: 77, count: -3, perPage: 9, title: 5 })).toString('base64url');
   assert.deepEqual(C.decodeShare(weird), { seed: 'KR7M2X', max: 75, count: 40, perPage: 4, title: '' });
 });
+
+test('カードの紙: 印刷では見出し（B・I・N・G・O）を地なしの濃い字にする（「背景も印刷」が切れていても読める）', () => {
+  const css = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'style.css'), 'utf8');
+  const print = css.slice(css.indexOf('@media print {\n  body'));
+  const th = print.match(/\.bcard-grid th \{([^}]*)\}/);
+  assert.ok(th, '印刷の .bcard-grid th');
+  assert.match(th[1], /background: none/);
+  assert.match(th[1], /color: #111/);
+});
