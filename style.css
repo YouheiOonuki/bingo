@@ -423,8 +423,10 @@ body.is-max .stage.is-full { position: fixed; inset: 0; z-index: 100; }
 @page { size: A4 portrait; margin: 0; }
 @media print {
   body { background: #fff; }
-  .app-header, .app-footer, .mode-switch, .fixbar, .app-main > :not(.sheets), ins.adsbygoogle, .adsbygoogle, .google-auto-placed, iframe { display: none !important; }
-  .app-main { max-width: none; padding: 0; margin: 0; }
+  ins.adsbygoogle, .adsbygoogle, .google-auto-placed, iframe { display: none !important; }
+  /* 紙を見本だけにするのは、見本（.sheets）のあるカードの紙のページだけ。使い方・司会の画面は本文を紙に出す（Q-443） */
+  body:has(.sheets) :is(.app-header, .app-footer, .mode-switch, .fixbar), .app-main:has(> .sheets) > :not(.sheets) { display: none !important; }
+  .app-main:has(> .sheets) { max-width: none; padding: 0; margin: 0; }
   .sheets { margin: 0; overflow: visible; }
   .sheets .sheet { zoom: 1; margin: 0; border: 0; height: 296.6mm; break-after: page; page-break-after: always; }
   .sheets .sheet--letter { height: 279.1mm; }
