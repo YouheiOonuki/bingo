@@ -144,11 +144,13 @@
           <input type="text" id="prize-name" maxlength="40" placeholder="例：1等 ワイヤレスイヤホン">
           <button type="submit" class="btn">足す</button>
         </form>
+        <p id="prize-error" class="field-error" role="alert" hidden></p>
         <details class="bulk">
           <summary>まとめて入れる（1 行に 1 つ）</summary>
           <label for="prize-bulk" class="visually-hidden">景品を 1 行に 1 つ</label>
           <textarea id="prize-bulk" rows="5" placeholder="1等 ワイヤレスイヤホン&#10;2等 ギフト券 3,000円&#10;3等 お菓子セット"></textarea>
           <button type="button" id="prize-bulk-add" class="btn">下に足す</button>
+          <p id="prize-bulk-error" class="field-error" role="alert" hidden></p>
         </details>
       </details>
 
