@@ -140,11 +140,13 @@
           <input type="text" id="prize-name" maxlength="40" placeholder="e.g. 1st prize: wireless earbuds">
           <button type="submit" class="btn">Add</button>
         </form>
+        <p id="prize-error" class="field-error" role="alert" hidden></p>
         <details class="bulk">
           <summary>Add several (one per line)</summary>
           <label for="prize-bulk" class="visually-hidden">Prizes, one per line</label>
           <textarea id="prize-bulk" rows="5" placeholder="1st prize: wireless earbuds&#10;2nd prize: $30 gift card&#10;3rd prize: snack box"></textarea>
           <button type="button" id="prize-bulk-add" class="btn">Add to list</button>
+          <p id="prize-bulk-error" class="field-error" role="alert" hidden></p>
         </details>
       </details>
 

@@ -312,6 +312,11 @@
 
   var LIMITS = { maxNumber: 999, maxCards: 200, maxPrizes: 100, titleLen: 30, prizeLen: 40, winnerLen: 30 };
 
+  /** 景品を足した時、入れた名前（空の行を除く）の一部が上限で入らなかったか（上限の知らせを出すか。D578） */
+  function prizeOverflow(names, added) {
+    return names.filter(function (n) { return n.trim(); }).length > added;
+  }
+
   /** 抽選の状態 {min, max, per, drawn} */
   function normalizeGame(g) {
     g = obj(g);
@@ -434,7 +439,7 @@
     CARD_MAXES: CARD_MAXES, LETTERS: LETTERS, FREE: FREE, LINES: LINES,
     columnRanges: columnRanges, letterOf: letterOf, genCardSet: genCardSet, checkCard: checkCard, setStatus: setStatus,
     remaining: remaining, drawNumbers: drawNumbers, undoLast: undoLast, simulateDraws: simulateDraws,
-    LIMITS: LIMITS, normalizeGame: normalizeGame, normalizeCards: normalizeCards, normalizePrizes: normalizePrizes, normalizeSettings: normalizeSettings,
+    LIMITS: LIMITS, prizeOverflow: prizeOverflow, normalizeGame: normalizeGame, normalizeCards: normalizeCards, normalizePrizes: normalizePrizes, normalizeSettings: normalizeSettings,
     encodeShare: encodeShare, decodeShare: decodeShare,
     backupFileName: backupFileName, buildBackup: buildBackup, parseBackup: parseBackup,
   };

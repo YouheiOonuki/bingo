@@ -502,6 +502,7 @@
   // 景品の順番
   // ---------------------------------------------------------------
   function renderPrizes() {
+    if (state.prizes.length < C.LIMITS.maxPrizes) { setPrizeError('prize-error', ''); setPrizeError('prize-bulk-error', ''); }
     $('prize-state').textContent = T.prizeState(state.prizes.length);
     var ol = $('prize-list');
     ol.textContent = '';
@@ -547,7 +548,14 @@
       ol.appendChild(li);
     });
   }
-  function addPrizes(names) {
+  // 上限の知らせ（D578: alert で出さず、押したボタンの行のすぐ後の p.field-error に出す）。
+  // 同じボタンが次に通った時か、景品が上限より少なくなった時（renderPrizes）に消す
+  function setPrizeError(id, msg) {
+    var el = $(id);
+    el.textContent = msg;
+    el.hidden = !msg;
+  }
+  function addPrizes(names, errId) {
     var added = 0;
     names.forEach(function (n) {
       n = n.trim();
@@ -556,16 +564,16 @@
       state.prizes.push({ name: n.slice(0, C.LIMITS.prizeLen), winner: '' });
       added++;
     });
-    if (names.filter(function (n) { return n.trim(); }).length > added) window.alert(T.prizeFull(C.LIMITS.maxPrizes));
+    setPrizeError(errId, C.prizeOverflow(names, added) ? T.prizeFull(C.LIMITS.maxPrizes) : '');
     save('prizes'); renderPrizes(); renderNextPrize();
   }
   $('prize-form').addEventListener('submit', function (e) {
     e.preventDefault();
-    addPrizes([$('prize-name').value]);
+    addPrizes([$('prize-name').value], 'prize-error');
     $('prize-name').value = '';
   });
   $('prize-bulk-add').addEventListener('click', function () {
-    addPrizes($('prize-bulk').value.split(/\r?\n/));
+    addPrizes($('prize-bulk').value.split(/\r?\n/), 'prize-bulk-error');
     $('prize-bulk').value = '';
   });
 
