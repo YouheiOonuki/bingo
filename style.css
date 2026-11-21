@@ -89,7 +89,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   color-scheme: light dark;
   --bg: #f0ebe0; --bg-2: #e6dfd0; --card: #faf6ee; --text: #3a3025; --muted: #6e604f;
   --accent: #8b4513; --accent-soft: #f3e6d8; --border: #cfc0a0; --input-border: #857561; --shadow: rgba(58, 48, 37, 0.12);
-  --error: #ce0000; --ok: #197a4b; --focus: #ffd43d; --focus-ring: #000;
+  --error: #ce0000; --focus: #ffd43d; --focus-ring: #000;
   --font-ui: "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
   --lh-body: 1.7; --lh-tight: 1.4; --radius: 8px;
 }
@@ -97,7 +97,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   :where(html[data-skin="base"]) {
     --bg: #1c1814; --bg-2: #25201a; --card: #2b251e; --text: #ece4d6; --muted: #b9ab96;
     --accent: #e0a066; --accent-soft: #3a2e22; --border: #4a3f33; --input-border: #8c7d68; --shadow: rgba(0, 0, 0, 0.4);
-    --error: #ff8a7a; --ok: #6fcf97; --focus-ring: #ffd43d; --focus: #000;
+    --error: #ff8a7a; --focus-ring: #ffd43d; --focus: #000;
   }
 }
 :where(html[data-skin="base"]) {
