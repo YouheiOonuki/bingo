@@ -443,7 +443,7 @@ fieldset.plain { border: 0; padding: 0; margin: 0; min-width: 0; }
 .btn-row .btn { margin: 0; }
 #btn-print { min-width: 10rem; font-size: 1.05rem; }
 
-/* 上端の固定バー（SCREEN.md 1.2・D59）: 印刷ボタンが画面の外にあるときだけ。高さ 44px＋下の線 1px。下端は AdSense のアンカー広告が使う（screen.js の BAR_H と同じ） */
+/* 上端の固定バー（SCREEN.md 1.2・D59）: 印刷ボタンが画面の外にあるときだけ。高さ 44px＋下の線 1px。下端は AdSense のアンカー広告が使う */
 .fixbar {
   position: fixed; top: 0; left: 0; right: 0; z-index: 50; height: calc(var(--tap) + 1px);
   display: flex; align-items: center; justify-content: center; gap: var(--sp-3); padding: 0 var(--sp-4);
