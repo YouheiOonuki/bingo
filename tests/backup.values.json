@@ -1,0 +1,24 @@
+{
+  "module": "calc.js",
+  "tool": "bingo",
+  "data": {
+    "game": {
+      "min": 1,
+      "max": 75,
+      "per": 1,
+      "drawn": [
+        3,
+        70
+      ]
+    },
+    "cards": {
+      "seed": "ABCDEF"
+    },
+    "prizes": [],
+    "settings": {}
+  },
+  "required": [
+    "game"
+  ],
+  "errors": "code"
+}
