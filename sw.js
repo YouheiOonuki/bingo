@@ -39,6 +39,7 @@ const PRECACHE_URLS = [
   './icon-512.png',
 ];
 
+/* yorozu-common:begin sw — Service Worker の取り方。正本は youheioonuki.github.io の tools/common/sw-frame.js。この begin〜end の間は手で直さない（tools/sync-common.mjs で配る。名前と一覧は枠の外） */
 /** この時間ネットワークが応答しなければ、キャッシュがあればそちらを返す */
 const NETWORK_TIMEOUT_MS = 4000;
 
@@ -84,7 +85,6 @@ self.addEventListener('fetch', (event) => {
 });
 
 async function networkFirst(request, fromNetwork) {
-  const url = new URL(request.url);
   try {
     const response = await Promise.race([fromNetwork, delay(NETWORK_TIMEOUT_MS)]);
     if (response) return response;
@@ -92,14 +92,16 @@ async function networkFirst(request, fromNetwork) {
     // オフライン: 下でキャッシュを探す
   }
   const cache = await caches.open(CACHE_NAME);
-  // 開いたページが無ければ抽選画面を返す（英語のページなら英語の抽選画面）
-  const home = url.pathname.startsWith(new URL('./en/', self.registration.scope).pathname) ? './en/' : './';
-  const cached = request.mode === 'navigate'
-    ? (await cache.match(request, { ignoreSearch: true })) || cache.match(home)
-    : await cache.match(request);
+  if (request.mode !== 'navigate') return (await cache.match(request)) || fromNetwork;
+  // ページ遷移はクエリを無視して探し、無ければ本体を返す。英語のページ（./en/ の下）は、英語の本体を取ってあればそちら
+  const inEn = new URL(request.url).pathname.startsWith(new URL('./en/', self.registration.scope).pathname);
+  const cached = (await cache.match(request, { ignoreSearch: true }))
+    || (inEn && await cache.match('./en/'))
+    || await cache.match('./');
   return cached || fromNetwork;
 }
 
 function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms, null));
 }
+/* yorozu-common:end */
