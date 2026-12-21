@@ -309,6 +309,17 @@ body.is-max .mode-switch { display: none; }
 @media (prefers-reduced-motion: reduce) { .ball.spinning, .ball.pop, .ball.pop::after, .cell.last { animation: none; } .ball.pop::after { display: none; } }
 .batch { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.4rem; font-variant-numeric: tabular-nums; }
 .btn-draw { font-size: 1.35rem; padding: 0.8rem 2.2rem; border-radius: 999px; min-width: 12rem; margin: 0; }
+.draw-row { display: flex; justify-content: center; align-items: stretch; gap: 0.5rem; }
+/* 派手に発表。is-wait は部品を読む間（場所だけ取って、出た時に「数字を引く」を動かさない） */
+.happyo-toggle { display: flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0 0.8rem; border: 1px solid var(--input-border); border-radius: 999px; background: var(--card); color: var(--text); font-weight: 700; white-space: nowrap; cursor: pointer; }
+.happyo-toggle input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); }
+.happyo-toggle:has(input:checked) { border-color: var(--accent); }
+.happyo-toggle.is-wait { visibility: hidden; }
+@media (max-width: 600px) { .draw-row:has(.happyo-toggle:not([hidden])) .btn-draw { flex: 1; min-width: 0; padding-inline: 0.5rem; } }
+/* 派手の決めの画面の、番号の大写しと出た番号の帯（ほかの .hade-* は /web-roulette/happyo/happyo.css） */
+.hade-finale .hade-bingo-num { font-size: clamp(4rem, 26vw, 12rem); line-height: 1.05; }
+.hade-bingo-band { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; list-style: none; padding: 0; margin: 1rem 0 0; }
+.hade-bingo-band li { padding: 0.15rem 0.6rem; border: 2px solid currentColor; border-radius: 999px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .sub-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.4rem 1rem; margin-top: 0.6rem; }
 .next-prize { font-weight: 600; font-size: 0.95rem; }
 .set-status { margin-top: 0.5rem; font-weight: 600; color: var(--accent); }
