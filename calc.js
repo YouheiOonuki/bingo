@@ -351,7 +351,7 @@
     });
   }
 
-  /** 画面の設定 {sound, voice, sayLetter（読み上げで列の文字も言う。null は言語の既定: text.js の speech.sayLetter）, effect} */
+  /** 画面の設定 {sound, voice, sayLetter（読み上げで列の文字も言う。null は言語の既定: text.js の speech.sayLetter）, effect, happyo（派手に発表）} */
   function normalizeSettings(s) {
     s = obj(s);
     return {
@@ -359,6 +359,7 @@
       voice: s.voice === true,
       sayLetter: typeof s.sayLetter === 'boolean' ? s.sayLetter : null,
       effect: ['normal', 'short', 'off'].indexOf(s.effect) >= 0 ? s.effect : 'normal',
+      happyo: s.happyo === true,
     };
   }
 

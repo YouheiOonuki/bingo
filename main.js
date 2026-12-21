@@ -253,12 +253,14 @@
 
   function draw() {
     if (anim) { anim.done(); return; }    // 演出の途中なら、すぐ出す
+    if (happyoOpen) return;
     if (g().drawn.length >= total()) return;
     // 先に決めて保存する（演出の途中で再読み込みしても、引き直しにならない）
     var r = C.drawNumbers(g().min, g().max, g().drawn, g().per, K.rand);
     if (!r.picked.length) return;
     g().drawn = r.drawn;
     save('game');
+    if (state.settings.happyo && happyoScript && drawHappyo(r.picked)) return;
     var ms = effectMs();
     if (!ms) { reveal(r.picked); return; }
 
@@ -284,7 +286,64 @@
     renderStage(r.picked.length);
   }
 
-  function reveal(picked) {
+  // ---------------------------------------------------------------
+  // 派手に発表（yorozu-plans 企画書 130 の 3 章）。日本語のページだけ。部品は /web-roulette/happyo/ を同じ URL で読む（写しを持たない）
+  // ページを開き終えてから読み、全部読めた時だけ切り替えを見せる。読めなければ切り替えを出さず、ふつうに引く
+  // ---------------------------------------------------------------
+  var happyoScript = null, happyoOpen = false;
+  function loadTag(tag, attrs) {
+    return new Promise(function (resolve, reject) {
+      var e = document.createElement(tag);
+      e.onload = resolve;
+      e.onerror = reject;
+      for (var k in attrs) e[k] = attrs[k];
+      document.head.appendChild(e);
+    });
+  }
+  function loadHappyo() {
+    Promise.all([
+      fetch('./scripts/bingo.json').then(function (r) { if (!r.ok) throw new Error('scripts/bingo.json'); return r.json(); }),
+      loadTag('link', { rel: 'stylesheet', href: '/web-roulette/happyo/happyo.css' }),
+      loadTag('script', { src: '/web-roulette/happyo/engine.js' }),
+      loadTag('script', { src: './happyo.js' }),
+    ]).then(function (r) {
+      if (!window.Hade || !window.HappyoBingo) throw new Error('happyo');
+      happyoScript = r[0];
+      $('happyo').classList.remove('is-wait');
+    }).catch(function () { $('happyo').hidden = true; });
+  }
+  /** 決まった数を派手に出す。画面を開けなければ false（ふつうの演出で出す） */
+  function drawHappyo(picked) {
+    var show = null;
+    happyoOpen = true;
+    anim = { done: function () { if (show) show.skip(); } };
+    renderBatch(null);
+    renderStage(picked.length);
+    try {
+      show = window.HappyoBingo.run({
+        script: happyoScript,
+        labels: g().drawn.map(label),
+        fresh: picked.length,
+        instant: state.settings.effect === 'off',
+        sound: state.settings.sound,
+        audio: audio,
+        onResult: function () { anim = null; reveal(picked, true); },
+        onClose: function (sound) {
+          happyoOpen = false;
+          if (sound !== state.settings.sound) toggleSetting('sound');   // 発表の画面の 🔊 と、抽選の画面の「効果音」は同じ物
+          $('btn-draw').focus({ preventScroll: true });
+        },
+      });
+    } catch (e) {
+      anim = null;
+      happyoOpen = false;
+      return false;
+    }
+    return true;
+  }
+
+  /** 出た数を画面に出す。byHappyo は派手の画面が音を鳴らした後 */
+  function reveal(picked, byHappyo) {
     showBall(picked[picked.length - 1]);
     renderBatch(picked);
     var ball = $('ball');
@@ -292,7 +351,7 @@
     void ball.offsetWidth;
     ball.classList.add('pop');
     renderStage(0);
-    chime();
+    if (!byHappyo) chime();
     speakNumbers(picked);
     $('announce').textContent = T.announce(picked.map(label));
     pushNumbers();
@@ -340,6 +399,7 @@
   function renderToggles() {
     $('btn-sound').setAttribute('aria-pressed', String(state.settings.sound));
     $('btn-voice').setAttribute('aria-pressed', String(state.settings.voice));
+    if ($('happyo-toggle')) $('happyo-toggle').checked = state.settings.happyo;
   }
   function toggleSetting(name) {
     state.settings[name] = !state.settings[name];
@@ -356,12 +416,17 @@
   $('btn-undo').addEventListener('click', function (e) { undo(); backToDraw(e); });
   $('btn-full').addEventListener('click', function (e) { toggleFull(); backToDraw(e); });
   $('btn-sound').addEventListener('click', function (e) { toggleSetting('sound'); backToDraw(e); });
+  if ($('happyo-toggle')) {
+    $('happyo-toggle').addEventListener('change', function () { state.settings.happyo = this.checked; save('settings'); });
+    addEventListener('load', loadHappyo);
+  }
   $('btn-voice').addEventListener('click', function (e) { toggleSetting('voice'); backToDraw(e); });
 
   document.addEventListener('keydown', function (e) {
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
     var t = e.target;
     if (t && t.closest && t.closest('input, textarea, select, button, a, summary, [contenteditable]')) return;
+    if (happyoOpen && e.key !== ' ' && e.key !== 'Enter') return;
     if (e.key === ' ' || e.key === 'Enter') {
       e.preventDefault();
       if (!e.repeat) { ac(); draw(); }

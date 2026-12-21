@@ -8,6 +8,7 @@ yorozu-craft のツールの1つです（共通ルールは [youheioonuki.github
 ## 機能
 
 - 抽選: 1〜75（ほか 1〜50・90・100、自分で決める範囲 最大 999）。重ならない。ドラムロールの演出（ふつう・短く・なし、途中で押すとすぐ出る）、Web Audio の効果音、speechSynthesis の読み上げ、B・I・N・G・O の出た数の一覧、1 つ取り消す、1 回に 2〜5 個引く（時間短縮）、全画面（プロジェクター用）、キーボード（Space・Enter で引く、F 全画面、M 効果音、V 読み上げ）
+- 派手に発表（日本語のページだけ。既定は切。yorozu-plans 企画書 130）: 「数字を引く」の隣の切り替え。引いた番号を、同じ画面で台本 2 本（`scripts/bingo.json`）のどちらかで出す。1 回に 2 個以上引いた時は 1 つずつ順に。発表の部品（`engine.js`・`happyo.css`）は `/web-roulette/happyo/` を同じ URL で読み、読めなければ切り替えを出さない。「演出: なし」なら決めの画面だけ。発表の画面の 🔊 と「効果音」は同じ設定
 - 数は演出の前に決めて保存する。再読み込み・ブラウザを閉じても続きから
 - ビンゴカード印刷（`cards.html`）: 1〜200 枚、A4 かレター（US Letter）に 4 枚か 2 枚（用紙の既定は日本語 A4・英語 Letter。`@page` は `cards.js` が `<style id="page-size">` で差し替える）、中央 FREE、見出し、カード番号 `No.KR-042`（頭 2 文字はカードの組の目印）、クレジット `yorozu-craft.com/bingo/print/ で作成`（既定オン・外せる）
 - 照合: カード番号を入れると、出た数でビンゴか・何個目の数でそろったか・リーチの数を出す。「この人に次の景品を渡す」。抽選画面にカードの組のビンゴ・リーチの枚数
@@ -34,7 +35,7 @@ yorozu-craft のツールの1つです（共通ルールは [youheioonuki.github
 | 時期 | 確認すること | 直す場所 |
 |------|------------|---------|
 | 毎年 11 月初め（忘年会の前） | 読み上げ・全画面・印刷が主要ブラウザで動くか | — |
-| ファイルを足したとき | `sw.js` の `PRECACHE_URLS` とキャッシュの版 | `sw.js` |
+| ファイルを足したとき | `sw.js` の `PRECACHE_URLS` とキャッシュの版（`happyo.js`・`scripts/bingo.json` は入れない。`/web-roulette/` の部品は `sw.js` の扱う外で、オフラインでは切り替えを出さないため） | `sw.js` |
 
 直したら、`guide.html` の「更新履歴」に日付と内容を 1 行足す。
 
@@ -54,6 +55,7 @@ yorozu-craft のツールの1つです（共通ルールは [youheioonuki.github
 | `calc.js` | ロジック（純粋関数）: 乱数・カード・カード番号・判定・抽選・取り消し・時間の目安・正規化・共有・バックアップ |
 | `text.js` | 画面に JS から出す文と読み上げ |
 | `common.js` | 保存・バックアップ・コピー・乱数・Service Worker の登録（2 ページ共通） |
+| `happyo.js` / `scripts/bingo.json` | 「派手に発表」の画面 / 台本。ページを開き終えてから `main.js` が読む |
 | `main.js` / `cards.js` | 抽選ページ / カードページの制御 |
 | `style.css` | 見た目（和紙風の配色、ダークモード、全画面、印刷）。先頭の `yorozu-common:begin`〜`end` はサイト共通の部品とトークン（手で直さない。正本は youheioonuki.github.io の `tools/common/yorozu-common.css`、`tools/sync-common.mjs` で配る） |
 | `sw.js` / `manifest.webmanifest` / `icon-192.png` / `icon-512.png` | オフライン対応 |
