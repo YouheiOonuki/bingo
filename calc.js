@@ -177,7 +177,7 @@
   /**
    * カードの当たりを確かめる
    * @param {number[]} card 25 マス（中央は 0＝FREE）
-   * @param {number[]} drawn 出た数（出た順）
+   * @param {number[]} drawn 出た番号（出た順）
    * @returns {{bingo:boolean, lines:number[], reach:number, marked:boolean[], bingoAt:number|null, bingoNumber:number|null}}
    *   lines: そろった線（LINES の番号）、reach: あと 1 つの線の数、
    *   bingoAt: 何個目の数で初めてそろったか（1 から）、bingoNumber: そのときの数
@@ -224,7 +224,7 @@
   }
 
   // ---------------------------------------------------------------
-  // 抽選（出た数の並びだけを持つ。1 つ前に戻すのは最後の 1 個を消すだけ）
+  // 抽選（出た番号の並びだけを持つ。1 つ前に戻すのは最後の 1 個を消すだけ）
   // ---------------------------------------------------------------
 
   /** まだ出ていない数（小さい順） */
@@ -239,7 +239,7 @@
   /**
    * 数を k 個引く（重ならない）
    * @param {function} rand 0 以上 1 未満を返す関数
-   * @returns {{drawn:number[], picked:number[]}} 新しい出た数の並び（元の配列は変えない）と、今回出た数
+   * @returns {{drawn:number[], picked:number[]}} 新しい出た番号の並び（元の配列は変えない）と、今回出た番号
    */
   function drawNumbers(min, max, drawn, k, rand) {
     var rest = remaining(min, max, drawn);
@@ -351,7 +351,7 @@
     });
   }
 
-  /** 画面の設定 {sound, voice, sayLetter（読み上げで列の文字も言う。null は言語の既定: text.js の speech.sayLetter）, effect, happyo（派手に発表）} */
+  /** 画面の設定 {sound, voice, sayLetter（読み上げで列の文字も言う。null は言語の既定: text.js の speech.sayLetter）, effect, happyo（演出つきで発表）} */
   function normalizeSettings(s) {
     s = obj(s);
     return {

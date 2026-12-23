@@ -1,5 +1,5 @@
 // ===========================
-// ビンゴの「派手に発表」（yorozu-plans 企画書 130 の 3 章）。日本語の抽選ページで、main.js がページを開き終えた後に読む
+// ビンゴの「演出つきで発表」（yorozu-plans 企画書 130 の 3 章）。日本語の抽選ページで、main.js がページを開き終えた後に読む
 // 番号は main.js が決めて保存した物を受け取り、台本（scripts/bingo.json）から 1 本選んで engine.js（/web-roulette/happyo/）に渡すだけ
 // ブラウザでは window.HappyoBingo、Node（テスト）では module.exports（画面に触らない関数だけ）
 // ===========================

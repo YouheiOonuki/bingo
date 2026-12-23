@@ -1,4 +1,4 @@
-// 「派手に発表」（yorozu-plans 企画書 130 の 3〜5 章）のテスト: node --test tests/*.test.js
+// 「演出つきで発表」（yorozu-plans 企画書 130 の 3〜5 章）のテスト: node --test tests/*.test.js
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -96,7 +96,7 @@ const drawAll = async (o) => { const b = boot(o); await b.load(); for (let i = 0
 test('既定は「ふつう」。切り替えは部品が読めた後に見え、選んだ方を覚える', async () => {
   const b = boot({});
   assert.equal(b.els['happyo-toggle'].checked, false);
-  assert.match(read('index.html'), /<label id="happyo" class="happyo-toggle is-wait"><input type="checkbox" id="happyo-toggle">派手に発表<\/label>/);
+  assert.match(read('index.html'), /<label id="happyo" class="happyo-toggle is-wait"><input type="checkbox" id="happyo-toggle">演出つきで発表<\/label>/);
   assert.match(read('style.css'), /\.happyo-toggle\.is-wait \{ visibility: hidden; \}/);
   b.els.happyo = b.el();
   b.els.happyo.classes.add('is-wait');
