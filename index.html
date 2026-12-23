@@ -79,9 +79,9 @@
           <p id="batch" class="batch" hidden></p>
           <p id="announce" class="visually-hidden" aria-live="assertive"></p>
           <div class="draw-row">
-            <button type="button" id="btn-draw" class="btn btn-draw">数字を引く</button>
+            <button type="button" id="btn-draw" class="btn btn-draw">抽選する</button>
             <!-- 発表の部品が読めた後に見える。英語版には置かない（台本が日本語だけ。yorozu-plans 企画書 130 の 3 章） -->
-            <label id="happyo" class="happyo-toggle is-wait"><input type="checkbox" id="happyo-toggle">派手に発表</label>
+            <label id="happyo" class="happyo-toggle is-wait"><input type="checkbox" id="happyo-toggle">演出つきで発表</label>
           </div>
           <div class="sub-row">
             <button type="button" id="btn-undo" class="btn btn-ghost">1 つ取り消す</button>
@@ -92,7 +92,7 @@
         </div>
 
         <div class="history-area">
-          <h3 class="history-title">出た数</h3>
+          <h3 class="history-title">出た番号</h3>
           <p id="recent" class="recent"></p>
           <div id="board" class="board"></div>
         </div>
@@ -123,12 +123,12 @@
 
       <!-- 当たりの照合 -->
       <section class="card" id="check" aria-labelledby="check-heading">
-        <h2 id="check-heading">カード番号で当たりを確かめる</h2>
-        <p class="hint">このツールで印刷したカードの下の「No.」を入れると、出た数でビンゴかを確かめます。</p>
+        <h2 id="check-heading">カードの当たり判定</h2>
+        <p class="hint">このツールで印刷したカードの下の「No.」を入れると、出た番号でビンゴかを確かめます。</p>
         <form id="check-form" class="inline-form">
           <label for="check-id" class="visually-hidden">カード番号</label>
           <input type="text" id="check-id" autocomplete="off" placeholder="例：KR-042 または 42">
-          <button type="submit" class="btn">確かめる</button>
+          <button type="submit" class="btn">確認</button>
         </form>
         <div id="check-result" class="check-result" aria-live="polite"></div>
         <p id="check-noset" class="small">カードの組がまだありません。<a href="./cards.html">カードを印刷する</a>と、ここで照合できます。</p>
@@ -142,14 +142,14 @@
         <form id="prize-form" class="inline-form">
           <label for="prize-name" class="visually-hidden">景品の名前</label>
           <input type="text" id="prize-name" maxlength="40" placeholder="例：1等 ワイヤレスイヤホン">
-          <button type="submit" class="btn">足す</button>
+          <button type="submit" class="btn">追加</button>
         </form>
         <p id="prize-error" class="field-error" role="alert" hidden></p>
         <details class="bulk">
           <summary>まとめて入れる（1 行に 1 つ）</summary>
           <label for="prize-bulk" class="visually-hidden">景品を 1 行に 1 つ</label>
           <textarea id="prize-bulk" rows="5" placeholder="1等 ワイヤレスイヤホン&#10;2等 ギフト券 3,000円&#10;3等 お菓子セット"></textarea>
-          <button type="button" id="prize-bulk-add" class="btn">下に足す</button>
+          <button type="button" id="prize-bulk-add" class="btn">下に追加</button>
           <p id="prize-bulk-error" class="field-error" role="alert" hidden></p>
         </details>
       </details>
@@ -173,7 +173,7 @@
             <label for="max" class="visually-hidden">いちばん大きい数</label>
             <input type="number" id="max" inputmode="numeric" min="2" max="999" value="75">
           </div>
-          <p id="range-lock" class="hint" hidden>抽選の途中は変えられません。変えるときは「はじめからにする」から。</p>
+          <p id="range-lock" class="hint" hidden>抽選の途中は変えられません。変えるときは「最初からやり直す」から。</p>
         </div>
         <div class="field">
           <label for="per">1 回に引く数</label>
@@ -196,7 +196,7 @@
         <div class="field">
           <label class="check-label"><input type="checkbox" id="say-letter"> 読み上げで列の文字も言う（「ジーの 52」）</label>
         </div>
-        <button type="button" id="btn-reset" class="btn btn-ghost">はじめからにする</button>
+        <button type="button" id="btn-reset" class="btn btn-ghost">最初からやり直す</button>
       </section>
 
       <!-- 時間の目安（一部の人だけが使うので折りたたむ。WRITING.md 1 章・SCREEN.md 1.1 の 4） -->
@@ -229,7 +229,7 @@
         <button type="button" id="btn-copy-summary" class="btn">まとめをコピー</button>
         <p id="copy-msg" class="small" aria-live="polite"></p>
         <ul class="next-links">
-          <li>会費の清算は → <a href="../easy-split/">傾斜割り勘（幹事 0 円・2 次会の合算も）</a></li>
+          <li>会費の清算は → <a href="../easy-split/">割り勘（多め・少なめ、幹事 0 円・2 次会の合算も）</a></li>
           <li>次の順番決めや罰ゲームは → <a href="../web-roulette/">ルーレット</a></li>
           <li><a href="../nittei-kouho/">日程調整 候補日ジェネレーター</a></li>
         </ul>
@@ -238,10 +238,10 @@
 
     <details class="card opt" id="backup">
       <summary>保存とバックアップ</summary>
-      <p class="hint">出た数・景品・カードの設定は、この端末のブラウザに自動で保存します。部屋を使った時だけ、出た数・数の範囲・ビンゴの数を、部屋の全員に届けるためにサーバーへ送ります。部屋に送った内容は、司会が部屋を閉じた時か、作ってから 3 時間で消えます。書き出し・読み込み・消去はこの画面のボタンから。</p>
+      <p class="hint">出た番号・景品・カードの設定は、この端末のブラウザに自動で保存します。部屋を使った時だけ、出た番号・数の範囲・ビンゴの数を、部屋の全員に届けるためにサーバーへ送ります。部屋に送った内容は、司会が部屋を閉じた時か、作ってから 3 時間で消えます。書き出し・読み込み・消去はこの画面のボタンから。</p>
       <button type="button" id="backup-export" class="btn">ファイルに書き出す</button>
       <button type="button" id="backup-import" class="btn">ファイルから読み込む</button>
-      <button type="button" class="btn btn-ghost" data-reset-storage="bingo_">保存した内容をすべて消す（初期状態に戻す）</button>
+      <button type="button" class="btn btn-ghost" data-reset-storage="bingo_">保存したデータをすべて削除（初期状態に戻す）</button>
       <input type="file" id="backup-file" accept=".json,application/json" hidden>
       <p id="backup-msg" class="small" aria-live="polite"></p>
     </details>

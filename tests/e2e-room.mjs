@@ -44,7 +44,7 @@ try {
     const marked = await player.$$eval('#card td.hit', (tds) => tds.map((t) => t.textContent));
     const onCard = await player.$$eval('#card td', (tds) => tds.map((t) => t.textContent));
     const expectHit = onCard.filter((x) => x === 'FREE' || want.map(String).includes(x));
-    if (JSON.stringify(marked.sort()) !== JSON.stringify(expectHit.sort())) fail('カードの印が出た数と合わない');
+    if (JSON.stringify(marked.sort()) !== JSON.stringify(expectHit.sort())) fail('カードの印が出た番号と合わない');
   }
   console.log('そろうまで（ms）', times.join(' '));
   if (Math.max(...times) > LIMIT_MS) fail('3 秒を超えた');

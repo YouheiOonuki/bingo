@@ -114,7 +114,7 @@
   function sayLetter() { return typeof state.settings.sayLetter === 'boolean' ? state.settings.sayLetter : T.speech.sayLetter; }
 
   // ---------------------------------------------------------------
-  // 出た数の一覧（B・I・N・G・O の行、または番号の並び）
+  // 出た番号の一覧（B・I・N・G・O の行、または番号の並び）
   // ---------------------------------------------------------------
   var boardKey = '', cells = {};
   function buildBoard() {
@@ -126,7 +126,7 @@
     var size = g().max - g().min + 1;
     var lettered = letter(g().min) !== '';
     board.className = 'board' + (lettered ? ' board--bingo' : '') + (size > 300 ? ' board--list' : '');
-    if (size > 300) return;   // 大きい範囲は出た数だけを並べる（renderBoard）
+    if (size > 300) return;   // 大きい範囲は出た番号だけを並べる（renderBoard）
     function cell(n) {
       var s = document.createElement('span');
       s.className = 'cell';
@@ -287,7 +287,7 @@
   }
 
   // ---------------------------------------------------------------
-  // 派手に発表（yorozu-plans 企画書 130 の 3 章）。日本語のページだけ。部品は /web-roulette/happyo/ を同じ URL で読む（写しを持たない）
+  // 演出つきで発表（yorozu-plans 企画書 130 の 3 章）。日本語のページだけ。部品は /web-roulette/happyo/ を同じ URL で読む（写しを持たない）
   // ページを開き終えてから読み、全部読めた時だけ切り替えを見せる。読めなければ切り替えを出さず、ふつうに引く
   // ---------------------------------------------------------------
   var happyoScript = null, happyoOpen = false;
@@ -342,7 +342,7 @@
     return true;
   }
 
-  /** 出た数を画面に出す。byHappyo は派手の画面が音を鳴らした後 */
+  /** 出た番号を画面に出す。byHappyo は派手の画面が音を鳴らした後 */
   function reveal(picked, byHappyo) {
     showBall(picked[picked.length - 1]);
     renderBatch(picked);
@@ -409,7 +409,7 @@
     if (name === 'voice' && !state.settings.voice && 'speechSynthesis' in window) window.speechSynthesis.cancel();
   }
 
-  // ボタンをマウスで押したあとは、スペースキーで引けるように「数字を引く」へフォーカスを戻す
+  // ボタンをマウスで押したあとは、スペースキーで引けるように「抽選する」へフォーカスを戻す
   function backToDraw(e) { if (e && e.detail > 0) $('btn-draw').focus({ preventScroll: true }); }
 
   $('btn-draw').addEventListener('click', function () { ac(); draw(); });

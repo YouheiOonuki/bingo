@@ -1,6 +1,6 @@
 {
   "id": "bingo",
-  "title": "ビンゴの「派手に発表」",
+  "title": "ビンゴの「演出つきで発表」",
   "note": "台本だけ。番号は main.js が calc.js の drawNumbers で決めた物。{label} は「B 12」のような番号、{count} は何個目か。決めの一言 line は 20 字以内（企画書 89 の 2 章）。番号 1 つごとに 2 本から 1 本",
   "variants": {
     "gougai": {

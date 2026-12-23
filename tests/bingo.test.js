@@ -276,7 +276,7 @@ test('共有リンク: カードの設定だけが往復する（日本語の見
   const back = C.decodeShare(hash);
   assert.deepEqual(back, { seed: 'KR7M2X', max: 90, count: 120, perPage: 2, title: '2026 忘年会🎉' }, '用紙とクレジットは受け取った側のもの');
   assert.deepEqual(C.genCardSet(back.seed, back.max, back.count), C.genCardSet(cards.seed, cards.max, cards.count));
-  assert.ok(!/drawn/.test(Buffer.from(hash.slice(3), 'base64url').toString()), '出た数は入れない');
+  assert.ok(!/drawn/.test(Buffer.from(hash.slice(3), 'base64url').toString()), '出た番号は入れない');
 });
 
 test('共有リンク: 壊れたもの・形のちがうものは null', () => {
