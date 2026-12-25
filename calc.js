@@ -416,7 +416,7 @@
   /**
    * 読み込んだファイルの文字列を確かめる。中身の正規化は normalize* で行う
    * @returns {{ok: true, data: object} | {ok: false, code: string, tool?: string}}
-   *   code: unreadable（JSON でない）/ otherTool / newer（新しい版）/ format / missing。画面の文は text.js
+   *   code: unreadable（JSON でない）/ otherTool / newer（新しいバージョン）/ format / missing。画面の文は text.js
    */
   function parseBackup(text, tool, requiredKeys) {
     var o;
